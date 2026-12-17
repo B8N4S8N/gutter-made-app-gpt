@@ -1,0 +1,55 @@
+.workspace {
+  max-width: 1100px;
+  margin: auto;
+  padding: 5vw;
+  overflow-wrap: anywhere;
+}
+.workspace header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.workspace article,
+.workspace details {
+  background: #151515;
+  border: 1px solid #333;
+  padding: 22px;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.workspace article details {
+  padding: 10px;
+}
+.workspace summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.workspace .columns {
+  margin: 0;
+}
+.workspace hr {
+  margin: 30px 0;
+  border-color: #aaa;
+}
+.sheet {
+  max-width: 800px;
+}
+.sheet small {
+  font-size: 22px;
+}
+@media print {
+  html,
+  body,
+  .workspace,
+  .workspace article {
+    background: white !important;
+    color: black !important;
+  }
+  .workspace p {
+    color: black !important;
+  }
+  .sheet a,
+  .sheet button {
+    display: none;
+  }
+}

@@ -50,3 +50,4 @@ html{scroll-behavior:auto}.weather,.controls button{display:none}
 @media(max-aspect-ratio: 6/5){
 .shot:nth-child(7) .still{width:100vw;height:56.2vw;mask-image:linear-gradient(transparent,#000 20% 80%,transparent)}
 }
+@media(max-width:700px){.film header{flex-wrap:wrap}.film header .pro{display:block;order:4;width:100%;text-align:right;color:#fff;text-decoration:underline;text-underline-offset:4px}}

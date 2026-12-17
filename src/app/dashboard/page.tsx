@@ -58,19 +58,16 @@ async function save(f: FormData) {
           .update({
             ...pin,
             phone: get("phone"),
-            business: get("business"),
             heights: +get("heights"),
             miles: +get("miles"),
             available: f.has("available"),
           })
           .eq("id", p.id)
-      : await db
-          .from("gm_requests")
-          .insert({
-            ...pin,
-            address: get("address"),
-            stories: +get("stories"),
-          });
+      : await db.from("gm_requests").insert({
+          ...pin,
+          address: get("address"),
+          stories: +get("stories"),
+        });
   result(error ? (error.code === "23505" ? "duplicate" : "failed") : "saved");
 }
 async function pay(f: FormData) {
@@ -153,6 +150,9 @@ export default async function Page({
     ? await db.from("gm_profiles").select("*").eq("role", "contractor")
     : { data: [] };
   const { data: matches } = await db.rpc("gm_covered");
+  const companies = owner
+    ? (await db.from("gm_companies").select("*")).data
+    : [];
   if (!rows || !pros || !matches) throw Error("Dashboard unavailable");
   const days = Array.from({ length: 7 }, (_, i) =>
     new Date(new Date().getTime() - (6 - i) * 86400000)
@@ -223,6 +223,12 @@ export default async function Page({
               : "Prepay in full at booking. Joining the waitlist is free."}
         </p>
         {notice && <article role="status">{notice}</article>}
+        {pro && (
+          <article>
+            <Link href="/company">Open company workspace →</Link>
+            <p>Customers, maintenance dates, estimates and invoices</p>
+          </article>
+        )}
         <section className="stats">
           {Object.entries(metrics).map(([key, value]) => (
             <article key={key}>
@@ -260,9 +266,31 @@ export default async function Page({
                   <form key={c.id} action={save} className="entry">
                     <b>
                       {c.full_name} · {c.approved ? "Approved" : "Pending"}
+                      {companies
+                        ?.filter((x) => x.principal === c.id)
+                        .map((x) => (
+                          <span key={x.id} style={{ display: "block" }}>
+                            {" "}
+                            {x.state} · Registry {x.registry || "—"} · CCB{" "}
+                            {x.ccb || "—"} (self-reported){" "}
+                            {x.state === "OR" && (
+                              <>
+                                <a href="https://sos.oregon.gov/business/public-information-data/pages/active-business-registration-search.aspx">
+                                  Business lookup ↗
+                                </a>{" "}
+                                ·{" "}
+                                <a href="https://data.oregon.gov/business/CCB-Active-Licenses/g77e-6bhs">
+                                  CCB lookup ↗
+                                </a>
+                              </>
+                            )}
+                          </span>
+                        ))}
                     </b>
                     <p>
-                      {c.business} {c.phone}
+                      {companies?.find((x) => x.principal === c.id)?.name ||
+                        c.business}{" "}
+                      {c.phone}
                     </p>
                     {c.miles ? (
                       <>
@@ -300,14 +328,9 @@ export default async function Page({
                 <h2>{pro ? "Service area" : "Request a cleaning"}</h2>
                 {pro ? (
                   <>
-                    <label>
-                      Business name (optional)
-                      <input
-                        name="business"
-                        defaultValue={p.business || ""}
-                        maxLength={100}
-                      />
-                    </label>
+                    <Link href="/company">
+                      Company profile, customers & invoices →
+                    </Link>
                     <label>
                       Mobile number
                       <input

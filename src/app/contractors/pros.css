@@ -1,0 +1,220 @@
+.pros {
+  --o: #ff701e;
+  background: #080808;
+  letter-spacing: -0.015em;
+}
+.pros header,
+.pros nav,
+.pros section {
+  padding-inline: max(5vw, (100vw - 1200px)/2);
+}
+.pros header,
+.pros nav,
+.pros .hot,
+.switches {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.pros header {
+  height: 80px;
+}
+.pros .mark {
+  margin-right: auto;
+  font-weight: 850;
+  font-size: 32px;
+  letter-spacing: -0.08em;
+}
+.pros nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #101010f5;
+  border-block: 1px solid #292929;
+  height: 52px;
+  justify-content: center;
+  gap: 5vw;
+}
+.pros a:hover,
+.pros em,
+.pros small,
+.pros article svg,
+.tiers strong {
+  color: var(--o);
+  font-style: normal;
+}
+.pros .hot,
+.pros .hot:hover {
+  display: inline-flex;
+  border-radius: 9px;
+  padding: 14px 20px;
+  background: var(--o);
+  color: #080808;
+  gap: 9px;
+}
+.pros section {
+  padding-block: clamp(55px, 7vw, 115px);
+  scroll-margin-top: 50px;
+  border-bottom: 1px solid #292929;
+}
+.pros .pitch,
+#jobs {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pitch:before,
+#jobs:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 34%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #080808, transparent 62%),
+    linear-gradient(transparent 60%, #080808),
+    url(/story.webp) 0.6% 99.4% / 306% 306%;
+  background-size:
+    cover,
+    cover,
+    max(204vw, 4500px) auto;
+}
+#jobs:before {
+  background-position:
+    center,
+    center,
+    99.4% 50%;
+}
+.pros h1,
+.pros h2 {
+  font-size: clamp(52px, 7vw, 108px);
+  font-weight: 800;
+  letter-spacing: -0.073em;
+  line-height: 0.99;
+  margin: 24px 0;
+}
+.pros h2 {
+  font-size: clamp(37px, 4.7vw, 74px);
+}
+.pros h3 {
+  font-weight: 720;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  margin-top: 16px;
+}
+.pros p {
+  max-width: 650px;
+  color: #c1c1c1;
+  line-height: 1.6;
+  margin: 14px 0 24px;
+  font-size: 17px;
+}
+.pros .pitch p,
+#jobs p {
+  max-width: 485px;
+}
+.pros .pitch p:last-child {
+  font-size: 14px;
+}
+.pros small {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  font-weight: 750;
+}
+.trip,
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+.tiers {
+  grid-template-columns: repeat(4, 1fr);
+}
+.pros article {
+  background: #161616;
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid #292929;
+}
+.tiers strong {
+  font-size: clamp(24px, 3vw, 44px);
+  letter-spacing: -0.06em;
+}
+.tiers p {
+  margin: 4px 0 18px;
+  font-size: 15px;
+}
+.switches {
+  gap: 4px;
+}
+.switches button {
+  background: #242424;
+  padding: 12px;
+  border-radius: 8px;
+}
+.switches [aria-pressed="true"] {
+  background: white;
+  color: black;
+}
+.pros details {
+  border-top: 1px solid #333;
+  padding: 20px 0;
+}
+.pros summary {
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: 650;
+}
+#questions .hot {
+  margin-top: 28px;
+}
+@media (max-width: 850px) {
+  .trip {
+    grid-template-columns: 1fr;
+  }
+  .tiers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pros article {
+    padding: 16px;
+  }
+  .pros nav,
+  .pros header,
+  .pros .hot,
+  .switches {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .pros nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .pros .hot {
+    padding: 12px;
+  }
+  .pros .mark {
+    font-size: 23px;
+  }
+  .pitch:before,
+  #jobs:before {
+    inset: 0 0 auto;
+    height: 310px;
+    background-size:
+      cover,
+      cover,
+      max(306vw, 1700px) auto;
+  }
+  .pros .pitch,
+  .pros #jobs {
+    padding-top: 260px;
+  }
+  .tiers h3 {
+    font-size: 19px;
+  }
+  .tiers article {
+    font-size: 13px;
+  }
+}
