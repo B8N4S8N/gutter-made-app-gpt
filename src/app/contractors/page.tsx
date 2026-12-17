@@ -1,16 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Route,
-  Mail,
-  Camera,
-  Users,
-  ChartNoAxesCombined,
-  FileCheck,
-  CalendarDays,
-} from "lucide-react";
-import Calculator, { Tour } from "./calculator";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { Tour, Pricing, Stories } from "./calculator";
 import "./pros.css";
 export const metadata = {
   title: "Gutter cleaning CRM for contractors",
@@ -34,7 +24,7 @@ export default function Contractors() {
         <nav>
           <a href="#tour">Product tour</a>
           <a href="#jobs">Marketplace</a>
-          <a href="#plans">Plans & earnings</a>
+          <a href="#plans">Pricing</a>
           <a href="#faq">FAQ</a>
         </nav>
         <Link href="/auth">Sign in</Link>
@@ -43,12 +33,12 @@ export default function Contractors() {
       <div className="miniNav">
         <a href="#tour">Demo</a>
         <a href="#jobs">Jobs</a>
-        <a href="#plans">Calculator</a>
+        <a href="#plans">Pricing</a>
         <a href="#faq">FAQ</a>
       </div>
       <section className="front" id="tour">
         <div>
-          <small>CRM for gutter companies</small>
+          <small>Born in the gutters · CRM for gutter crews</small>
           <h1>
             Win the job.
             <br />
@@ -57,8 +47,7 @@ export default function Contractors() {
             <em>customer.</em>
           </h1>
           <p>
-            Turn a missed call into a quote, a quote into a paid invoice, and
-            this fall’s cleaning into next spring’s work.
+            Keep track of every quote, every unpaid invoice and every house that needs you back next fall. Run it all from the truck.
           </p>
           <div className="actions">
             <Start />
@@ -70,141 +59,29 @@ export default function Contractors() {
         </div>
         <Tour />
       </section>
-      <section className="workflows">
-        <small>From the truck to the office</small>
-        <h2>
-          What’s slipping through
-          <br /> the cracks?
-        </h2>
-        <div className="three">
-          {(
-            [
-              [
-                CalendarDays,
-                "“I forgot to call them back.”",
-                "Add a lead from your phone. Save the property notes, quote value and next call date. Open Due to see today’s follow-ups.",
-              ],
-              [
-                FileCheck,
-                "“Did they pay that invoice?”",
-                "Turn your estimate into a printable invoice. Record cash or a check and see the unpaid balance across your company.",
-              ],
-              [
-                ChartNoAxesCombined,
-                "“What’s next week worth?”",
-                "Filter the pipeline by Scheduled and review each job’s value and next action date. Keep completed work out of your open total.",
-              ],
-            ] as const
-          ).map(([Icon, h, b]) => (
-            <article key={h}>
-              <Icon />
-              <h3>{h}</h3>
-              <p>{b}</p>
-            </article>
-          ))}
-        </div>
-        <Link href="/company">Open your workspace ↗</Link>
-      </section>
       <section id="jobs">
-        <div>
-          <small>Marketplace · Registration open</small>
-          <h2>
-            One more job.
-            <br />
-            Same neighborhood.
-          </h2>
-          <p>
-            Set a 5–100 mile radius, choose the home heights you service and
-            pause availability whenever you need.
-          </p>
-          <p>
-            Once dispatch launches, eligible crews sharing location on shift
-            could get a five-minute hold on a nearby prepaid cleaning. Take it
-            or pass. You decide.
-          </p>
-          <Start />
-        </div>
-      </section>
-      <section>
-        <small>Planned features · In development</small>
-        <h2>More ways to fill the calendar.</h2>
-        <div className="road">
-          {(
-            [
-              [
-                Mail,
-                "Bring customers back",
-                "Seasonal email campaigns, automated maintenance reminders, drip sequences and review requests.",
-              ],
-              [
-                Route,
-                "Cut windshield time",
-                "Nearby holds, route planning and crew scheduling across locations.",
-              ],
-              [
-                Camera,
-                "Close out work in the field",
-                "Job messaging, multiple completion photos, homeowner sign-off and payout tracking.",
-              ],
-              [
-                Users,
-                "Grow beyond one truck",
-                "Crew logins, branch permissions, company reporting, referral rewards and recurring services.",
-              ],
-            ] as const
-          ).map(([Icon, title, copy]) => (
-            <article key={title}>
-              <Icon />
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="plans">
-        <small>Proposed memberships · Earnings calculator</small>
-        <h2>Which plan pays you more?</h2>
-        <p>
-          Try a month of marketplace cleanings. Compare the same workload across
-          plans, then add payments from customers you brought in yourself.
-        </p>
-        <Calculator />
-      </section>
-      <section id="faq">
-        <small>Before you join</small>
-        <h2>Good questions.</h2>
-        {[
-          [
-            "What can I use for free right now?",
-            "Company profiles, customer search, maintenance dates, sales stages, job notes, follow-ups, estimates, printable invoices and offline payment records. Set up your service area separately in the contractor hub.",
-          ],
-          [
-            "Can I get paid through GutterMade today?",
-            "Online processing and marketplace payouts are still in development. Today you collect payment directly. Recording cash or checks is free.",
-          ],
-          [
-            "Who sets the price?",
-            "Quote your own cleaning customers at your own price. Planned marketplace rates are $199 for one story and $249 for two, prepaid by the homeowner. No extra invoice processing fee on marketplace jobs.",
-          ],
-          [
-            "Do I need approval or a license?",
-            "Confirm your email to use the CRM. Marketplace eligibility is reviewed separately. Check local licensing and insurance rules. GutterMade only offers cleaning, never installation or repairs.",
-          ],
-          [
-            "Can my whole team join?",
-            "Today each workspace has one owner and one service area. Planned Pro accounts include three team members. GutterGod adds unlimited team members and three locations, then $5 monthly per extra location.",
-          ],
-        ].map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </section>
-      <footer>
-        <h2>Give every lead a next step.</h2>
-        <Start />
-      </footer>
-    </main>
-  );
-}
+<small>Marketplace · Contractor registration</small>
+<h2>Already on<br/>the block?<br/><em>Pick up another.</em></h2>
+<p>The truck’s loaded and you’ve got an hour before the next stop. See prepaid cleanings near your route, check your share and decide if the detour pays. No bidding. No chasing a check.</p>
+<a className="start" href="#plans">Run the numbers ↓</a>
+</section>
+<Stories/>
+<section id="plans">
+<small>Monthly pricing</small>
+<h2>One ladder or <em>a whole fleet.</em></h2>
+<p>Start with your own customers for free. Compare plans by how often you want extra work and how many people you dispatch.</p>
+<Pricing/>
+</section>
+
+<section id="faq">
+<small>Contractor FAQ</small><h2>Before you sign up</h2>
+{[
+["What do I get when I sign up?","Your free workspace includes customer records, follow-ups, maintenance dates, estimates, printable invoices and cash or check records. One owner, one service area. No credit card required."],
+["Can I take a marketplace job today?","Registration is open. Dispatch and payouts aren’t active yet. Choose your service radius and home heights when you register. Marketplace eligibility is reviewed separately."],
+["Who sets my prices?","You set your own rates for your customers. Marketplace cleanings are priced at $199 for one story and $249 for two. Your plan determines your share. There’s no second processing fee on marketplace work."],
+["How do I collect payment?","Collect directly and log cash or checks for free. Your own card payments are priced separately from marketplace work. Online payments and paid subscriptions are not enabled."],
+["Does this cover installs and repairs?","The marketplace covers gutter cleaning only. Check the licensing and insurance requirements for your area."]
+].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+</section>
+<footer><small>GutterMade for contractors</small><h2>Who needs a call back today?</h2><Start/></footer>
+</main>);}
