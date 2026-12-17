@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Check, Clock3, RotateCcw } from "lucide-react";
 const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -87,9 +87,10 @@ export function Tour() {
 }
 const plans = [
   ["Free", 0, 50, 10, "1 per day · 10 per month", "Standard access"],
-  ["Hustler", 14, 60, 20, "2 per day · 20 per month", "1 hour early"],
-  ["Pro", 29, 70, Infinity, "Unlimited marketplace jobs", "2 hours early"],
-  ["GutterGod", 49, 75, Infinity, "Unlimited marketplace jobs", "2 hours early"],
+  ["Hustler", 19, 60, 20, "2 per day · 20 per month", "1 hour early"],
+  ["Pro", 39, 70, Infinity, "Unlimited marketplace jobs", "2 hours early"],
+  ["Elite", 69, 80, Infinity, "Unlimited marketplace jobs", "2 hours early"],
+  ["GutterGod", 99, 90, Infinity, "Unlimited marketplace jobs", "2 hours early"],
 ] as const;
 
 type Plan = typeof plans[number];
@@ -105,15 +106,15 @@ function Tier({plan,index}:{plan:Plan;index:number}){
   <input type="range" aria-label={name+" "+label} min={0} disabled={limit===other} max={max} value={value} onChange={e=>set(Number(e.target.value))}/></label>
  }
  return <article className={index===2?"winner":""}>
- <small>{["Weekend work","Steady side work","Small crews","Multiple crews"][index]}</small>
+ <small>{["Weekend work","Steady side work","Small crews","Growing teams","Multiple crews"][index]}</small>
  <h3>{name}</h3><strong>${base}<span> / month</span></strong>
- <ul><li>Keep {pct}% of each cleaning</li><li>{cap}</li><li>Job access · {priority}</li><li>Customer records & follow-ups</li><li>Estimates & invoices</li>{index===0&&<li>AI tools excluded</li>}<li>{["Solo · 1 location","Solo · 1 location","3 users · 1 location","Unlimited users · 3 locations"][index]}</li></ul>
+ <ul><li>Keep {pct}% of each cleaning</li><li>{cap}</li><li>Job access · {priority}</li><li>Customer records & follow-ups</li><li>Estimates & invoices</li><li>{["Manual follow-ups · No AI","Email & text campaigns","Campaigns + AI receptionist","Pro + route planning & reports","Elite + multi-location dispatch"][index]}</li><li>{["Solo · 1 location","Solo · 1 location","3 users · 1 location","3 users · 1 location","Unlimited users · 3 locations"][index]}</li></ul>
  <div className="mix">
  <b>{one+two}{Number.isFinite(limit)?" of "+limit:""} jobs / month</b>
  {slider("1 story · $199",one,two,setOne)}
  {slider("2 stories · $249",two,one,setTwo)}
  {one+two===limit&&<p className="fine">At the monthly cap. Lower one count to raise the other.</p>}
- {index===3&&<label>Locations ($5 each after 3)<input type="number" min="1" max="1000" value={sites} onChange={e=>setSites(Math.max(1,Math.min(1000,Math.floor(Number(e.target.value)))))}/></label>}
+ {index===4&&<label>Locations ($5 each after 3)<input type="number" min="1" max="1000" value={sites} onChange={e=>setSites(Math.max(1,Math.min(1000,Math.floor(Number(e.target.value)))))}/></label>}
  <details><summary>Own card sales</summary>
  <p className="fine">Optional · 5% + $1 per payment, processing included. No marketplace split.</p>
  {slider("Payments",cards,0,setCards,100)}
@@ -137,20 +138,39 @@ export function Pricing(){
  <p className="fine">Compare up to 100 jobs of each height on unlimited plans. Only Free is open for enrollment.</p></>
 }
 const stories=[
- ["Business line","On a ladder when the phone rings?","Give customers one business number. Your phone rings first. If you can’t pick up, a voice assistant takes the details and puts the callback on your list.","Incoming call · Jamie Reed","10 seconds · No answer","AI assistant · Two stories on Oak St. When works for you?","Callback saved · Today after 4 PM"],
+ ["Business line","On a ladder when the phone rings?","Give customers one business number. Your phone rings first. If you can’t pick up, a voice assistant takes the details and puts the callback on your list.","Incoming call · Jamie Reed","10 seconds · No answer","AI receptionist · What can we help with?","Jamie Reed · Two stories on Oak St. Call after 4 PM."],
  ["Automatic follow-up","Remember that quote from last fall?","Maybe the timing was off. A spring reminder gives the homeowner a reason to pull up your quote right when the gutters start spilling over.","Oct 14 · Estimate sent · $249","Mar 12 · Spring follow-up","Jamie, want us to clear those downspouts before the next storm?","Jamie replied · Can you do Friday?"],
  ["Email & text campaigns","Who gets your Veterans Day offer?","Reach the customers who opted in and tagged themselves as veterans. Write one offer and preview each personalized message before it goes out.","Audience · Veterans","Email subscribers · 24 selected","Jim, thank you for serving. Book November 11 for 30% off.","Campaign scheduled · Nov 11, 8 AM"],
  ["Dispatch & messaging","Who’s coming, and when?","Give homeowners a name and a way to reach the crew as soon as someone accepts the cleaning. Keep calls and messages tied to the job.","Oak St · Prepaid cleaning","Armando accepted · 9:14 AM","Armando will be there within 48 hours. Call or message to pick a time.","Jamie · Tomorrow at 10 works for me."],
  ["Field notes","What did you find up there?","Talk through the job from your truck. Review the notes and set the next service date while the details are fresh.","Voice note · 12 seconds","Rear downspout cleared. Dog in yard. Call before opening gate.","Access note · Call before entry","Service reminder · Six months"]
+,
+ ["Routes","Why cross town twice?","Group nearby cleanings before the trucks leave. Fit an extra stop between two houses on the same block.","Friday · 3 cleanings","Oak Street → Hill Road → Oak Street","Group the Oak Street jobs","Crew 1 · Both Oak Street stops before lunch"],
+ ["Photos & sign-off","Show them what came out.","Your customer is at work. Send the before and after photos, collect their sign-off and keep the proof with the job.","Maple Street · 2 stories","Before · Downspout blocked","After · Water flowing freely","Homeowner approved · 3:18 PM"],
+ ["Crew dashboard","What’s booked? Who still owes you?","See the week across your crews. Find the invoice that needs a call before you close up Friday.","Friday · 2 crews","Scheduled · 6 stops","Completed · 5 of 6","Oak Avenue · $199 outstanding"]
 ];
 function Story({item}:{item:string[]}){
  const [step,set]=useState(0);
  const [tag,title,copy,...frames]=item;
+ const ref=useRef<HTMLDivElement>(null);
+ const [visible,show]=useState(false),[paused,pause]=useState(false);
+ useEffect(()=>{
+  const watch=new IntersectionObserver(([entry])=>show(entry.isIntersecting && entry.intersectionRatio>=.5),{threshold:.5});
+  if(ref.current)watch.observe(ref.current);
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) pause(true);
+  return ()=>watch.disconnect();
+ },[]);
+ const last=step===frames.length-1;
+ useEffect(()=>{
+  if(!visible||paused||last)return;
+  const timer=setTimeout(()=>set(s=>s+1),3200);
+  return ()=>clearTimeout(timer);
+ },[visible,paused,last,step]);
  return <section className="gmStory"><div><small>{tag}</small><h2>{title}</h2><p>{copy}</p></div>
- <div className="gmScreen" role="group" aria-label={tag+" preview"}>
+ <div ref={ref} className="gmScreen" role="group" aria-label={tag+" preview"}>
  <small>Product preview · {step+1} / {frames.length}</small>
- <div aria-live="polite"><b key={step}>{frames[step]}</b></div>
+ <div className="gmFeed">{frames.slice(0,step+1).map((line,i)=><div key={line} className={i===step?"gmActive":""}><span>0{i+1}</span>{line}</div>)}</div>
  <progress max={frames.length} value={step+1}/>
- <button className="start" onClick={()=>set((step+1)%frames.length)}>{step===frames.length-1?"Replay ↺":"Next step →"}</button></div></section>
+ <div className="spread"><button className="start" onClick={()=>{if(last){set(0);pause(false)}else pause(!paused)}}>{last?"Replay ↺":paused?"Play ▶":"Pause Ⅱ"}</button>
+ <button onClick={()=>{pause(true);set(last?0:step+1)}}>{last?"Start over":"Next step →"}</button></div></div></section>
 }
 export function Stories(){return <>{stories.map(item=><Story key={item[0]} item={item}/>)}</>}
