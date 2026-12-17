@@ -36,7 +36,7 @@ export default function Contractors() {
         <a href="#plans">Pricing</a>
         <a href="#faq">FAQ</a>
       </div>
-      <section className="front" id="tour">
+      <section className="front">
         <div>
           <small>Born in the gutters · CRM for gutter crews</small>
           <h1>
@@ -65,9 +65,9 @@ export default function Contractors() {
 <p>The truck’s loaded and you’ve got an hour before the next stop. See prepaid cleanings near your route, check your share and decide if the detour pays. No bidding. No chasing a check.</p>
 <a className="start" href="#plans">Run the numbers ↓</a>
 </section>
-<Stories/>
+<div id="tour" style={{scrollMarginTop:114}}><Stories/></div>
 <section id="plans">
-<small>Monthly pricing</small>
+<small>Monthly pricing · Plan preview</small>
 <h2>One ladder or <em>a whole fleet.</em></h2>
 <p>Start with your own customers for free. Compare plans by how often you want extra work and how many people you dispatch.</p>
 <Pricing/>
