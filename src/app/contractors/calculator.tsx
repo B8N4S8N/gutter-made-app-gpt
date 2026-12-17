@@ -86,105 +86,71 @@ export function Tour() {
   );
 }
 const plans = [
-  ["Free", 0, 50, 10, "1/day · 10/month", "Standard access"],
-  ["Hustler", 14, 60, 20, "2/day · 20/month", "1 hour early"],
-  ["Pro", 29, 70, Infinity, "Unlimited jobs", "2 hours early"],
-  ["GutterGod", 49, 75, Infinity, "Unlimited jobs", "2 hours early"],
+  ["Free", 0, 50, 10, "1 per day · 10 per month", "Standard access"],
+  ["Hustler", 14, 60, 20, "2 per day · 20 per month", "1 hour early"],
+  ["Pro", 29, 70, Infinity, "Unlimited marketplace jobs", "2 hours early"],
+  ["GutterGod", 49, 75, Infinity, "Unlimited marketplace jobs", "2 hours early"],
 ] as const;
-export default function Calculator() {
-  const [values, change] = useState([8, 4, 1, 0, 250]);
-  const [one, two, locations, count, average] = values;
-  const gross = one * 199 + two * 249,
-    own = count * average,
-    fee = count * (average * 0.05 + 1);
-  const results = plans.map(([, monthly, pct, limit], i) => {
-    const cost = monthly + (i === 3 ? 5 * Math.max(0, locations - 3) : 0);
-    const reason =
-      i !== 3 && locations > 1
-        ? "Single location only"
-        : one + two > limit
-          ? "Over monthly cap"
-          : "";
-    return { cost, reason, net: (gross * pct) / 100 - cost + own - fee };
-  });
-  const best = Math.max(...results.filter((x) => !x.reason).map((x) => x.net));
-  function field(i: number, label: string, min: number, max: number) {
-    return (
-      <label key={label}>
-        <span>{label}</span>
-        <output>{i === 4 ? money(values[i]) : values[i]}</output>
-        <input
-          type="range"
-          aria-label={label}
-          min={min}
-          max={max}
-          value={values[i]}
-          onChange={(e) =>
-            change(values.map((v, j) => (i === j ? Number(e.target.value) : v)))
-          }
-        />
-      </label>
-    );
-  }
-  return (
-    <div className="calc">
-      <div className="inputs">
-        <div>
-          <h3>Marketplace cleanings</h3>
-          {field(0, "One story · $199", 0, 60)}
-          {field(1, "Two stories · $249", 0, 60)}
-          {field(2, "Company locations", 1, 50)}
-        </div>
-        <div id="fees">
-          <h3>Your own card payments</h3>
-          {field(3, "Payments per month", 0, 100)}
-          {field(4, "Average payment", 10, 2000)}
-          <p>
-            5% + $1 per payment, processing included. You keep{" "}
-            <b>{money(own - fee)}</b> after {money(fee)} in fees.
-          </p>
-        </div>
-      </div>
-      <div className="tiers" aria-live="polite">
-        {plans.map(([name, price, pct, , cap, priority], i) => {
-          const { cost, reason, net } = results[i],
-            winner = !reason && net === best;
-          return (
-            <article key={name} className={winner ? "winner" : ""}>
-              <small>{winner ? "Highest take-home" : "Monthly plan"}</small>
-              <h3>{name}</h3>
-              <p>{money(cost)}/mo</p>
-              <strong>{reason ? "—" : money(net)}</strong>
-              <span>{reason || "Monthly take-home"}</span>
-              <ul>
-                <li>{pct}% of marketplace sales</li>
-                <li>{cap}</li>
-                <li>{priority}</li>
-                <li>{i === 3 ? "3 locations, then $5 each" : "1 location"}</li>
-                <li>
-                  {i === 3
-                    ? "Unlimited team members"
-                    : i === 2
-                      ? "3 team members"
-                      : "Solo access"}
-                </li>
-              </ul>
-              {i === 3 && cost > price && (
-                <span>$49 base + ${cost - price} locations</span>
-              )}
-            </article>
-          );
-        })}
-      </div>
-      <p className="fine">
-        Illustration only. Take-home includes marketplace share and your own
-        card receipts, less processing on those receipts and monthly plan costs.
-        Before expenses and taxes. Assumes daily caps are met. No guaranteed
-        jobs. Only free signup is live.
-      </p>
-      <button className="reset" onClick={() => change([8, 4, 1, 0, 250])}>
-        Reset example ↺
-      </button>
-    </div>
-  );
+
+type Plan = typeof plans[number];
+function Tier({plan,index}:{plan:Plan;index:number}){
+ const [name,base,pct,limit,cap,priority]=plan;
+ const [one,setOne]=useState(1), [two,setTwo]=useState(3), [sites,setSites]=useState(1);
+ const gross=one*199+two*249, share=gross*(100-pct)/100, monthly=base+5*Math.max(0,sites-3);
+ const [cards,setCards]=useState(0),[average,setAverage]=useState(250);
+ const receipts=cards*average,processing=cards*(average*.05+1);
+ const net=gross-share-monthly+receipts-processing;
+ function slider(label:string,value:number,other:number,set:(v:number)=>void,max= Math.min(limit-other,100)){
+  return <label>{label}<b>{value}</b>
+  <input type="range" aria-label={name+" "+label} min={0} disabled={limit===other} max={max} value={value} onChange={e=>set(Number(e.target.value))}/></label>
+ }
+ return <article className={index===2?"winner":""}>
+ <small>{["Weekend work","Steady side work","Small crews","Multiple crews"][index]}</small>
+ <h3>{name}</h3><strong>${base}<span> / month</span></strong>
+ <ul><li>Keep {pct}% of each cleaning</li><li>{cap}</li><li>Job access · {priority}</li><li>Customer records & follow-ups</li><li>Estimates & invoices</li>{index===0&&<li>AI tools excluded</li>}<li>{["Solo · 1 location","Solo · 1 location","3 users · 1 location","Unlimited users · 3 locations"][index]}</li></ul>
+ <div className="mix">
+ <b>{one+two}{Number.isFinite(limit)?" of "+limit:""} jobs / month</b>
+ {slider("1 story · $199",one,two,setOne)}
+ {slider("2 stories · $249",two,one,setTwo)}
+ {one+two===limit&&<p className="fine">At the monthly cap. Lower one count to raise the other.</p>}
+ {index===3&&<label>Locations ($5 each after 3)<input type="number" min="1" max="1000" value={sites} onChange={e=>setSites(Math.max(1,Math.min(1000,Math.floor(Number(e.target.value)))))}/></label>}
+ <details><summary>Own card sales</summary>
+ <p className="fine">Optional · 5% + $1 per payment, processing included. No marketplace split.</p>
+ {slider("Payments",cards,0,setCards,100)}
+ <label>Average · {money(average)}<input type="range" min={10} max={2000} value={average} onChange={e=>setAverage(Number(e.target.value))}/></label>
+ </details>
+ <button className="reset" onClick={()=>{setCards(0);setAverage(250);setOne(1);setTwo(3);setSites(1)}}>Reset mix ↺</button>
+ </div>
+ <div className="receipt" aria-live="polite">
+ <div>Gross <b>{money(gross+receipts)}</b></div>
+ <div>Job fee ({100-pct}%) <b>−{money(share)}</b></div>
+ {cards>0&&<div>Processing <b>−{money(processing)}</b></div>}
+ <div>Membership <b>−{money(monthly)}</b></div>
+ <small>Monthly net after fees</small><strong>{money(net)}</strong>
+ </div>
+ <a className="start" href="/signup?pro=yes">{index?"Start on Free":"Start free"} ↗</a>
+ </article>
 }
+export function Pricing(){
+ return <><p className="fine">Adjust each card independently. Add your own card payments separately. Net excludes labor, fuel, insurance and taxes. Job availability varies. Daily limits apply.</p>
+ <div className="tiers">{plans.map((plan,index)=><Tier key={plan[0]} plan={plan} index={index}/>)}</div>
+ <p className="fine">Compare up to 100 jobs of each height on unlimited plans. Only Free is open for enrollment.</p></>
+}
+const stories=[
+ ["Business line","On a ladder when the phone rings?","Give customers one business number. Your phone rings first. If you can’t pick up, a voice assistant takes the details and puts the callback on your list.","Incoming call · Jamie Reed","10 seconds · No answer","AI assistant · Two stories on Oak St. When works for you?","Callback saved · Today after 4 PM"],
+ ["Automatic follow-up","Remember that quote from last fall?","Maybe the timing was off. A spring reminder gives the homeowner a reason to pull up your quote right when the gutters start spilling over.","Oct 14 · Estimate sent · $249","Mar 12 · Spring follow-up","Jamie, want us to clear those downspouts before the next storm?","Jamie replied · Can you do Friday?"],
+ ["Email & text campaigns","Who gets your Veterans Day offer?","Reach the customers who opted in and tagged themselves as veterans. Write one offer and preview each personalized message before it goes out.","Audience · Veterans","Email subscribers · 24 selected","Jim, thank you for serving. Book November 11 for 30% off.","Campaign scheduled · Nov 11, 8 AM"],
+ ["Dispatch & messaging","Who’s coming, and when?","Give homeowners a name and a way to reach the crew as soon as someone accepts the cleaning. Keep calls and messages tied to the job.","Oak St · Prepaid cleaning","Armando accepted · 9:14 AM","Armando will be there within 48 hours. Call or message to pick a time.","Jamie · Tomorrow at 10 works for me."],
+ ["Field notes","What did you find up there?","Talk through the job from your truck. Review the notes and set the next service date while the details are fresh.","Voice note · 12 seconds","Rear downspout cleared. Dog in yard. Call before opening gate.","Access note · Call before entry","Service reminder · Six months"]
+];
+function Story({item}:{item:string[]}){
+ const [step,set]=useState(0);
+ const [tag,title,copy,...frames]=item;
+ return <section className="gmStory"><div><small>{tag}</small><h2>{title}</h2><p>{copy}</p></div>
+ <div className="gmScreen" role="group" aria-label={tag+" preview"}>
+ <small>Product preview · {step+1} / {frames.length}</small>
+ <div aria-live="polite"><b key={step}>{frames[step]}</b></div>
+ <progress max={frames.length} value={step+1}/>
+ <button className="start" onClick={()=>set((step+1)%frames.length)}>{step===frames.length-1?"Replay ↺":"Next step →"}</button></div></section>
+}
+export function Stories(){return <>{stories.map(item=><Story key={item[0]} item={item}/>)}</>}
