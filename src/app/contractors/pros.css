@@ -1,220 +1,489 @@
 .pros {
-  --o: #ff701e;
+  --o: #ff721f;
+  --edge: #303030;
+  --pad: max(5vw, (100vw - 1240px)/2);
   background: #080808;
-  letter-spacing: -0.015em;
+  color: white;
+  letter-spacing: -0.025em;
 }
 .pros header,
 .pros nav,
-.pros section {
-  padding-inline: max(5vw, (100vw - 1200px)/2);
-}
-.pros header,
-.pros nav,
-.pros .hot,
-.switches {
+.miniNav,
+.actions,
+.pros .start,
+.actions a,
+.spread,
+.steps,
+.sample button {
   display: flex;
   align-items: center;
-  gap: 24px;
-  font-weight: 650;
-  font-size: 15px;
+  gap: 20px;
 }
-.pros header {
+.pros header,
+.pros section,
+.pros footer,
+.miniNav {
+  padding-inline: var(--pad);
+}
+.pros header,
+.miniNav {
   height: 80px;
+  background: #090909fa;
+  border-bottom: 1px solid #282828;
+  font-size: 14px;
+  font-weight: 650;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
-.pros .mark {
-  margin-right: auto;
+.pros .brandPro {
   font-weight: 850;
   font-size: 32px;
   letter-spacing: -0.08em;
+  margin-right: auto;
 }
 .pros nav {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  background: #101010f5;
-  border-block: 1px solid #292929;
-  height: 52px;
-  justify-content: center;
-  gap: 5vw;
+  gap: 28px;
+  margin-right: auto;
+  color: #ccc;
 }
-.pros a:hover,
-.pros em,
+.miniNav {
+  display: none;
+}
+.pros section,
+.pros footer {
+  padding-block: clamp(60px, 7vw, 110px);
+  scroll-margin-top: 78px;
+  border-bottom: 1px solid #282828;
+}
+.pros h1,
+.pros h2 {
+  font-weight: 800;
+  font-size: clamp(64px, 7.3vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  margin: 24px 0;
+}
+.pros h2 {
+  font-size: clamp(40px, 5vw, 74px);
+  line-height: 1.03;
+}
+.pros h3 {
+  font-size: 23px;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.pros p {
+  color: #bcbcbc;
+  line-height: 1.6;
+  font-size: 17px;
+  max-width: 640px;
+  margin: 17px 0 26px;
+  letter-spacing: -0.01em;
+}
 .pros small,
+.pros em,
+.pros a:hover,
 .pros article svg,
-.tiers strong {
+.workflows > a,
+.pros .reset {
   color: var(--o);
   font-style: normal;
 }
-.pros .hot,
-.pros .hot:hover {
+.pros small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+}
+.pros .start,
+.sample button,
+.pros .start:hover {
   display: inline-flex;
-  border-radius: 9px;
-  padding: 14px 20px;
   background: var(--o);
   color: #080808;
-  gap: 9px;
+  border-radius: 10px;
+  font-weight: 750;
+  gap: 12px;
+  padding: 14px 21px;
+  transition: transform 0.25s;
 }
-.pros section {
-  padding-block: clamp(55px, 7vw, 115px);
-  scroll-margin-top: 50px;
-  border-bottom: 1px solid #292929;
+.pros header .start {
+  padding: 11px 18px;
 }
-.pros .pitch,
+.pros .start:hover,
+.sample button:hover {
+  transform: translateY(-3px);
+  background: #ff924f;
+}
+.front {
+  display: grid;
+  grid-template-columns: 1fr 0.91fr;
+  align-items: center;
+  gap: 6%;
+  background:
+    radial-gradient(ellipse at 79% 55%, #63250777, transparent 53%),
+    linear-gradient(115deg, #080808 43%, transparent),
+    repeating-linear-gradient(120deg, #171412 0 1px, transparent 1px 35px);
+}
+.front p {
+  max-width: 470px;
+  font-size: 19px;
+}
+.actions {
+  margin: 30px 0 15px;
+  flex-wrap: wrap;
+}
+.actions a {
+  font-weight: 670;
+  gap: 8px;
+}
+.pros span {
+  color: #aaa;
+  font-size: 14px;
+}
+.demo {
+  border: 1px solid #514037;
+  background: linear-gradient(145deg, #22201f, #101010 60%);
+  box-shadow:
+    0 40px 80px #0008,
+    0 0 95px #ff671912;
+  border-radius: 26px;
+  padding: clamp(20px, 2.5vw, 36px);
+  transform: rotate(1deg);
+  animation: lift 0.75s ease-out;
+}
+.spread {
+  justify-content: space-between;
+  gap: 10px;
+}
+.figures {
+  padding-block: 24px;
+}
+.figures svg {
+  width: 43%;
+}
+.figures strong {
+  display: block;
+  font-size: clamp(28px, 3vw, 48px);
+  letter-spacing: -0.06em;
+}
+.draw {
+  stroke-dasharray: 260;
+  animation: trace 1s ease-out;
+}
+.steps {
+  gap: 5px;
+  background: #080808;
+  border-radius: 12px;
+  padding: 5px;
+}
+.steps button {
+  flex: 1;
+  padding-block: 9px;
+  font-size: 14px;
+  color: #aaa;
+}
+.steps [aria-pressed="true"] {
+  background: #353332;
+  color: white;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.sample {
+  padding: 20px;
+  background: #262321;
+  border: 1px solid #49392e;
+  margin: 18px 0;
+  border-radius: 14px;
+  animation: lift 0.35s;
+}
+.sample p,
+.pros .fine,
+.inputs p {
+  font-size: 14px;
+  margin: 6px 0 16px;
+}
+.sample button {
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px 14px;
+}
+.sample svg,
+.rowPro svg {
+  width: 17px;
+}
+.rowPro {
+  padding-block: 13px;
+  font-size: 14px;
+  border-top: 1px solid #2e2e2e;
+}
+.rowPro svg {
+  color: var(--o);
+}
+.rowPro span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.three,
+.tiers,
+.road,
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 32px;
+}
+.pros article,
+.inputs > div {
+  padding: clamp(20px, 2.2vw, 32px);
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  background: #131313;
+}
+.pros article svg {
+  margin-bottom: 34px;
+  width: 30px;
+  height: 30px;
+}
+.pros article p {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+.road,
+.inputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 #jobs {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  container-type: inline-size;
 }
-.pitch:before,
 #jobs:before {
   content: "";
   position: absolute;
-  inset: 0 0 0 34%;
+  inset: 0 0 0 35%;
   z-index: -1;
   background:
-    linear-gradient(90deg, #080808, transparent 62%),
-    linear-gradient(transparent 60%, #080808),
-    url(/story.webp) 0.6% 99.4% / 306% 306%;
-  background-size:
-    cover,
-    cover,
-    max(204vw, 4500px) auto;
+    linear-gradient(90deg, #080808, transparent 70%),
+    linear-gradient(transparent 65%, #08080899),
+    url(/story.webp) 99.4% 50% / max(205vw, 4050px) auto;
 }
-#jobs:before {
-  background-position:
-    center,
-    center,
-    99.4% 50%;
-}
-.pros h1,
-.pros h2 {
-  font-size: clamp(52px, 7vw, 108px);
-  font-weight: 800;
-  letter-spacing: -0.073em;
-  line-height: 0.99;
-  margin: 24px 0;
-}
-.pros h2 {
-  font-size: clamp(37px, 4.7vw, 74px);
-}
-.pros h3 {
-  font-weight: 720;
-  font-size: 23px;
-  letter-spacing: -0.04em;
-  margin-top: 16px;
-}
-.pros p {
-  max-width: 650px;
-  color: #c1c1c1;
-  line-height: 1.6;
-  margin: 14px 0 24px;
-  font-size: 17px;
-}
-.pros .pitch p,
 #jobs p {
-  max-width: 485px;
+  max-width: 470px;
 }
-.pros .pitch p:last-child {
-  font-size: 14px;
+.inputs label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 22px;
+  align-items: center;
 }
-.pros small {
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.13em;
+.inputs input {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: var(--o);
+  margin-top: 10px;
+  cursor: pointer;
+}
+.inputs output {
   font-weight: 750;
 }
-.trip,
-.tiers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 32px;
+.inputs b {
+  color: white;
+}
+.inputs p {
+  margin-top: 18px;
 }
 .tiers {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
-.pros article {
-  background: #161616;
-  padding: 26px;
-  border-radius: 16px;
-  border: 1px solid #292929;
+.tiers article {
+  padding: 20px;
+}
+.tiers .winner {
+  background: linear-gradient(#3b1f0f, #141414);
+  border-color: var(--o);
+}
+.tiers article:not(.winner) small {
+  color: #aaa;
+}
+.tiers h3 {
+  margin-top: 15px;
+}
+.tiers article p {
+  margin: 4px 0 20px;
 }
 .tiers strong {
-  font-size: clamp(24px, 3vw, 44px);
+  display: block;
+  font-size: clamp(21px, 2.1vw, 34px);
   letter-spacing: -0.06em;
 }
-.tiers p {
-  margin: 4px 0 18px;
-  font-size: 15px;
-}
-.switches {
-  gap: 4px;
-}
-.switches button {
-  background: #242424;
-  padding: 12px;
-  border-radius: 8px;
-}
-.switches [aria-pressed="true"] {
-  background: white;
-  color: black;
+.tiers ul {
+  padding-top: 15px;
+  margin-top: 18px;
+  border-top: 1px solid #333;
+  font-size: 14px;
+  line-height: 2;
+  color: #ddd;
 }
 .pros details {
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--edge);
   padding: 20px 0;
 }
 .pros summary {
-  font-size: 18px;
   cursor: pointer;
-  font-weight: 650;
+  font-weight: 680;
+  font-size: 19px;
 }
-#questions .hot {
-  margin-top: 28px;
+.pros footer {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 150%, #662400, transparent 70%);
 }
-@media (max-width: 850px) {
-  .trip {
-    grid-template-columns: 1fr;
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 260;
+  }
+}
+@supports (animation-timeline: view()) {
+  .three article,
+  .road article,
+  .pros h2 {
+    animation: lift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@media (max-width: 1000px) {
+  .pros nav {
+    display: none;
+  }
+  .miniNav {
+    display: flex;
+    justify-content: space-between;
+    height: 44px;
+    top: 70px;
+    gap: 6px;
+  }
+  .pros header {
+    height: 70px;
+  }
+  .pros section {
+    scroll-margin-top: 114px;
   }
   .tiers {
     grid-template-columns: 1fr 1fr;
   }
-  .pros article {
+  .three {
+    grid-template-columns: 1fr;
+  }
+  .pros .front {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .demo {
+    max-width: 600px;
+    transform: none;
+  }
+  .front h1 {
+    font-size: clamp(56px, 11vw, 92px);
+  }
+  .front p {
+    max-width: 580px;
+  }
+  .pros article svg {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .road,
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+  .pros header {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .pros header .start {
+    padding: 10px;
+  }
+  .pros .brandPro {
+    font-size: 24px;
+  }
+  .actions {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .actions .start {
+    padding: 14px;
+  }
+  .pros .front {
+    padding-top: 40px;
+  }
+  .front p {
+    font-size: 16px;
+  }
+  .demo {
     padding: 16px;
   }
-  .pros nav,
-  .pros header,
-  .pros .hot,
-  .switches {
+  .demo span,
+  .steps button {
+    font-size: 12px;
+  }
+  .rowPro {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .sample {
+    padding: 14px;
+  }
+  .sample p {
     font-size: 13px;
-    gap: 12px;
   }
-  .pros nav {
-    justify-content: space-between;
-    gap: 4px;
+  .tiers article {
+    padding: 13px;
   }
-  .pros .hot {
-    padding: 12px;
+  .tiers h3 {
+    font-size: 18px;
   }
-  .pros .mark {
-    font-size: 23px;
+  .tiers ul,
+  .tiers span {
+    font-size: 12px;
+    line-height: 1.7;
   }
-  .pitch:before,
+  .tiers small {
+    font-size: 9px;
+  }
+  .tiers strong {
+    font-size: 5vw;
+  }
   #jobs:before {
     inset: 0 0 auto;
-    height: 310px;
+    height: 260px;
     background-size:
       cover,
       cover,
-      max(306vw, 1700px) auto;
+      max(306vw, 1450px) auto;
   }
-  .pros .pitch,
-  .pros #jobs {
-    padding-top: 260px;
+  #jobs {
+    padding-top: 236px;
   }
-  .tiers h3 {
-    font-size: 19px;
+  .pros h2 {
+    font-size: 10vw;
   }
-  .tiers article {
-    font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pros * {
+    animation: none !important;
+    transition: none !important;
   }
 }

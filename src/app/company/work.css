@@ -53,3 +53,46 @@
     display: none;
   }
 }
+.totals,
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.totals div {
+  flex: 1 1 150px;
+  background: #181818;
+  border-radius: 14px;
+  padding: 20px;
+  color: #ccc;
+}
+.totals strong {
+  display: block;
+  font-size: 26px;
+  color: white;
+}
+.filters a {
+  border: 1px solid #444;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.filters a[aria-current] {
+  background: #ff701e;
+  color: black;
+}
+.workspace textarea {
+  display: block;
+  background: #080808;
+  border: 1px solid #444;
+  border-radius: 8px;
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+}
+@media print {
+  .record {
+    display: none;
+  }
+}
