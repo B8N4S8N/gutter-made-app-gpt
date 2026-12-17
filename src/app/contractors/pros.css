@@ -507,3 +507,13 @@
 .pros .tiers ul{line-height:1.65;font-size:14px;margin-bottom:16px}
 @media(max-width:1100px){.pros .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.gmStory{grid-template-columns:1fr}.pros .tiers{grid-template-columns:1fr;gap:24px}.pros .tiers article{padding:24px}.pros .tiers small{font-size:11px}.pros .tiers h3{font-size:26px}.pros .tiers strong{font-size:32px}.pros .mix,.pros .receipt{font-size:16px}}
+
+.gmFeed{min-height:305px;margin-top:18px}
+.gmFeed>div{display:flex;gap:12px;padding:13px 10px;border-radius:10px;color:#bbb;line-height:1.35;border:1px solid transparent}
+.gmFeed span{font:12px monospace;color:var(--o);padding-top:4px}
+.gmFeed .gmActive{color:white;background:#241b16;border-color:#a55021;animation:gmIn .4s ease-out}
+.gmScreen button{cursor:pointer}
+@media(min-width:1250px){.pros .tiers{grid-template-columns:repeat(5,minmax(0,1fr))}.pros .tiers article{padding:14px}.pros .tiers strong{font-size:25px}.pros .tiers ul{min-height:230px}}
+@media(min-width:761px) and (max-width:1249px){.pros .tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px){.gmStory:nth-of-type(even) .gmScreen{grid-row:1;grid-column:1}}
+@media(max-width:450px){.gmFeed{min-height:340px}.gmScreen .spread{font-size:13px;gap:10px}}
