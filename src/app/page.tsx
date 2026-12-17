@@ -58,7 +58,7 @@ export default function Home() {
         </div>
         <header>
           <a className="word" href="#">guttermade</a>
-          <Link className="pro" href="/auth?pro=yes">Become a contractor</Link>
+          <Link className="pro" href="/signup?pro=yes">Become a contractor</Link>
           <Link href="/auth">Sign in</Link>
           <a className="orange" href="#pricing">Pricing <ArrowDown size={16}/></a>
         </header>
@@ -79,9 +79,9 @@ export default function Home() {
         <div>Two stories<strong>$249</strong></div>
       </div>
       <p>One flat rate for the whole house. No measuring gutters. No waiting for bids.</p>
-      <Link className="orange" href="/auth">Join the waitlist <ArrowUpRight size={19}/></Link>
-      <small>We’re opening ZIP by ZIP as local contractors join.<br/>No appointment or payment today.</small>
-      <footer>Clean gutters professionally? <Link href="/auth?pro=yes">Register your service area ↗</Link></footer>
+      <Link className="orange" href="/signup">Get started <ArrowUpRight size={19}/></Link>
+      <small>Prepay when you book. No local coverage yet?<br/>Join the waitlist for free.</small>
+      <footer>Clean gutters professionally? <Link href="/signup?pro=yes">Register your service area ↗</Link></footer>
     </section>
   </main>;
 }
