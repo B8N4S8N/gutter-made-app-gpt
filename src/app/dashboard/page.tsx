@@ -1,3 +1,4 @@
+import DispatchRefresh from "./dispatch-refresh";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "../auth/actions";
@@ -27,6 +28,15 @@ import {
 } from "lucide-react";
 function result(status: string): never {
   redirect("/dashboard?result=" + status);
+}
+async function claim(form: FormData) {
+  "use server";
+  const { db, p } = await account();
+  if (p.role !== "contractor") result("failed");
+  const { data, error } = await db.rpc("gm_claim", {
+    job: String(form.get("job")),
+  });
+  result(error ? "failed" : data ? "claimed" : "unavailable");
 }
 async function save(f: FormData) {
   "use server";
@@ -126,6 +136,8 @@ async function pay(f: FormData) {
   redirect(session.url);
 }
 const feedback: Record<string, string> = {
+  claimed: "Job accepted. Check your deadline below.",
+  unavailable: "This offer is no longer available. Refresh for current jobs.",
   saved: "Changes saved.",
   removed: "Request removed.",
   pin: "Select a pin on the map first.",
@@ -139,6 +151,8 @@ export default async function Page({
   searchParams: Promise<{ result?: string }>;
 }) {
   const { p, db } = await account();
+  const offers =
+    p.role === "contractor" && p.approved ? await db.rpc("gm_dispatch") : null;
   const owner = p.role === "owner",
     pro = p.role === "contractor";
   const { data: rows } = await db
@@ -407,14 +421,43 @@ export default async function Page({
                 <p>{p.miles ? "✓" : "02"} Contact and coverage</p>
                 <p>{p.approved ? "✓" : "03"} Owner approval</p>
                 <hr />
-                <h2>How jobs work</h2>
+                <h2>Cleaning offers</h2>
+                {offers && !offers.error && <DispatchRefresh />}
+                {offers?.data?.map(
+                  (j: {
+                    job_id: string;
+                    street: string | null;
+                    area: string;
+                    height: number;
+                    payable: number;
+                    deadline: string | null;
+                  }) => (
+                    <div className="entry" key={j.job_id}>
+                      <h3>{j.street || "ZIP " + j.area}</h3>
+                      <p>
+                        {j.height} story · Your share $
+                        {(j.payable / 100).toFixed(2)}
+                      </p>
+                      {j.deadline ? (
+                        <p>Finish by {new Date(j.deadline).toUTCString()}</p>
+                      ) : (
+                        <form action={claim}>
+                          <button name="job" value={j.job_id}>
+                            Accept · finish within 48 hours
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  ),
+                )}
+                {!offers?.data?.length && <p>No active offers.</p>}
                 <p>
                   Homeowners prepay for service. Only accept work you can finish
                   within 48 hours.
                 </p>
                 <p>
-                  Plan to take completion photos for homeowner review. Job
-                  dispatch and payouts aren’t open yet.
+                  Plan to take completion photos for homeowner review. Payouts
+                  are not enabled.
                 </p>
               </>
             ) : (
@@ -437,7 +480,12 @@ export default async function Page({
                       <p>
                         {r.stories}-story · ${price(r.stories)} ·{" "}
                         {r.paid_at
-                          ? "Paid · awaiting assignment"
+                          ? r.due_at
+                            ? "Assigned to " +
+                              r.assigned_name +
+                              " · Due " +
+                              new Date(r.due_at).toUTCString()
+                            : "Paid · awaiting assignment"
                           : !r.address
                             ? "Remove and add your address to check coverage"
                             : !covered
